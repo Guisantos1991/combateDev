@@ -49,16 +49,30 @@ public class Champion {
         this.armor = armor;
     }
 
-    public void takeDamage() {
-
-    }
 
     public String status() {
-        return this.name +
+        String finalStatus = this.name +
                 ": " +
                 getLife() +
                 " de vida";
+
+        if (life <= 0) {
+            return finalStatus +
+                    " (morreu)";
+        }
+
+        return finalStatus;
     }
 
+    public void takeDamage (Champion champion) {
+
+        int damageTaken = Math.max(1, champion.getAttack() - this.getArmor());
+
+        this.life -= damageTaken;
+
+        if (this.life < 0) {
+            this.life = 0;
+        }
+    }
 }
 
