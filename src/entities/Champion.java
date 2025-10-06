@@ -49,7 +49,6 @@ public class Champion {
         this.armor = armor;
     }
 
-
     public String status() {
         String finalStatus = this.name +
                 ": " +

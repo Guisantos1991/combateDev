@@ -60,8 +60,6 @@ public class Program {
             }
         }
             System.out.println("\nFIM DE COMBATE");
-
-
             scanner.close();
 
     }}
